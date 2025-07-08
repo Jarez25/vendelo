@@ -1,0 +1,33 @@
+
+
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Vendelo" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <!-- ❌ Elimina esto si ya tienes Tailwind instalado -->
+    <%# <script src="https://cdn.tailwindcss.com"></script> %>
+
+    <!-- ✅ Usa este si estás usando Tailwind instalado con Rails -->
+        <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+
+    <!-- Favicon y manifest -->
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+  </head>
+
+  <body class="bg-gray-100 font-sans text-slate-800">
+    <main class="container mx-auto px-4 py-6">
+      <%= yield %>
+    </main>
+  </body>
+</html>

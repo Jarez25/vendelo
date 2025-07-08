@@ -1,0 +1,36 @@
+#
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  host: localhost        # Servidor de PostgreSQL
+  port: 5432             # Puerto por defecto
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: postgres     # Usuario de BD
+  password: 251115      # Contraseña de BD
+
+development:
+  <<: *default
+  database: vendelo_development
+
+test:
+  <<: *default
+  database: vendelo_test
+
+production:
+  primary: &primary_production
+    <<: *default
+    database: vendelo_production
+    username: vendelo
+    password: <%= ENV["VENDELO_DATABASE_PASSWORD"] %>
+  cache:
+    <<: *primary_production
+    database: vendelo_production_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_production
+    database: vendelo_production_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *primary_production
+    database: vendelo_production_cable
+    migrations_paths: db/cable_migrate
